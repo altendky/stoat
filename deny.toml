@@ -14,6 +14,8 @@ targets = [
 [advisories]
 db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
+# Retain checks for unmaintained dependencies throughout the graph.
+unmaintained = "all"
 ignore = []
 
 [licenses]
