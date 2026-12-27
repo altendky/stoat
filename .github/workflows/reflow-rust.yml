@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5
         env:
           RUSTUP_TOOLCHAIN: stable
 
@@ -74,7 +74,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5
         env:
           RUSTUP_TOOLCHAIN: stable
 
@@ -170,7 +170,7 @@ jobs:
       # Non-musl: Install nextest via mise and run tests
       - name: Setup mise
         if: matrix.libc.matrix != 'musl'
-        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5
         env:
           RUSTUP_TOOLCHAIN: stable
 
@@ -180,7 +180,7 @@ jobs:
 
       - name: Upload test results to Mergify CI Insights
         if: (success() || failure()) && env.MERGIFY_TOKEN_AVAILABLE == 'true'
-        uses: mergifyio/gha-mergify-ci@941f81d3bcd2bf96af13d787e54af463c44d1311 # v42
+        uses: mergifyio/gha-mergify-ci@5a3dbd1573da31b117fc2e1818dbf9f65e7b6b2e # v52
         with:
           token: ${{ secrets.MERGIFY_TOKEN }}
           report_path: target/nextest/ci/junit.xml
