@@ -20,7 +20,7 @@ python = "3.14.11"
 cargo-binstall = "latest"
 # lychee uses the cargo backend with binstall support so that pre-built binaries
 # are downloaded where available.
-"cargo:lychee" = "0.24.2"
+"cargo:lychee" = "0.25.0"
 # mdBook documentation tooling
 "github:rust-lang/mdBook" = "v0.5.4"
 "github:badboy/mdbook-mermaid" = "v0.17.1"
